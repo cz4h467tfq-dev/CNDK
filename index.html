@@ -79,20 +79,21 @@
 <!-- AR -->
 <dialog id="ar-dialog" aria-labelledby="ar-title">
   <div class="ar-head">
-    <h2 id="ar-title">Our future school, in your room</h2>
+    <h2 id="ar-title">Our school, in your room</h2>
     <button type="button" class="close" data-close>Close</button>
   </div>
-  <p class="ar-sub">The WELNOVA Eco-Future School: four floors designed by four international teams, a rooftop garden and a rainwater basement. Turn it with your finger, or place it on your table in AR.</p>
-  <model-viewer id="school-model" src="assets/welnova-school.glb" alt="3D model of the WELNOVA Eco-Future School with four coloured floors, a rooftop garden and a rainwater basement"
-    ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y"
-    auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="1" exposure="1.05"
-    camera-orbit="-25deg 72deg 1.1m" min-camera-orbit="auto auto 0.5m" max-camera-orbit="auto auto 2m">
-    <button slot="hotspot-roof" class="hotspot" data-position="0 0.38 0.11" data-normal="0 0 1">Rooftop garden</button>
-    <button slot="hotspot-f4" class="hotspot h4" data-position="0.17 0.32 0.11" data-normal="0 0 1">Floor 4: Environment</button>
-    <button slot="hotspot-f3" class="hotspot h3" data-position="-0.17 0.25 0.11" data-normal="0 0 1">Floor 3: Digital learning</button>
-    <button slot="hotspot-f2" class="hotspot h2" data-position="0.17 0.17 0.11" data-normal="0 0 1">Floor 2: Well-being</button>
-    <button slot="hotspot-f1" class="hotspot h1" data-position="-0.17 0.10 0.11" data-normal="0 0 1">Floor 1: Inclusion</button>
-    <button slot="hotspot-base" class="hotspot hb" data-position="0.17 0.03 0.11" data-normal="0 0 1">Basement: rainwater</button>
+  <p class="ar-sub">Collège Notre-Dame des Sœurs Antonines – Kfarchima, built as a 3D model from our School of 2050 project. Turn it with your finger, tap a label, or place it on your table in AR.</p>
+  <model-viewer id="school-model" src="assets/school-campus.glb" alt="3D model of the Collège Notre-Dame des Sœurs Antonines campus in Kfarchima: stone buildings with red roofs, two round towers with gold domes, a chapel, a sports court and trees"
+    ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y"
+    auto-rotate auto-rotate-delay="2500" rotation-per-second="10deg" shadow-intensity="1" shadow-softness="0.8" exposure="1.1"
+    camera-orbit="200deg 58deg 1.25m" min-camera-orbit="auto 10deg 0.25m" max-camera-orbit="auto 85deg 2.5m">
+    <button slot="hotspot-main" class="hotspot" data-position="0.064 0.085 0.048" data-normal="0 1 0">Main building</button>
+    <button slot="hotspot-rot" class="hotspot h3" data-position="0.172 0.088 0.036" data-normal="0 1 0">Rotunda</button>
+    <button slot="hotspot-west" class="hotspot" data-position="-0.16 0.087 -0.112" data-normal="0 1 0">Classroom wing</button>
+    <button slot="hotspot-chapel" class="hotspot h2" data-position="-0.024 0.076 -0.104" data-normal="0 1 0">Chapel</button>
+    <button slot="hotspot-class" class="hotspot h1" data-position="-0.096 0.072 0.04" data-normal="0 1 0">Future classroom</button>
+    <button slot="hotspot-court" class="hotspot h4" data-position="-0.216 0.03 0.072" data-normal="0 1 0">Sports court</button>
+    <button slot="hotspot-gate" class="hotspot hb" data-position="0.016 0.036 -0.18" data-normal="0 1 0">Main gate</button>
     <button slot="ar-button" class="ar-launch">View in your room</button>
   </model-viewer>
   <p class="ar-note" id="ar-note">AR works on phones and tablets: iPhone and iPad open it in Quick Look, Android in Scene Viewer.</p>

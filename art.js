@@ -131,19 +131,19 @@ window.ART = (() => {
     <path d="M100 150 L118 110 L236 118 L236 150 Z" fill="#E7DFC8"/>
     <rect x="150" y="128" width="40" height="10" fill="#B3261E"/>`);
 
-  S.schoolModel = svg(320, 420, `
-    <rect x="20" y="300" width="280" height="24" fill="#7A5232"/>
-    <rect x="44" y="324" width="18" height="96" fill="#5E3E25"/><rect x="258" y="324" width="18" height="96" fill="#5E3E25"/>
-    <rect x="70" y="270" width="180" height="30" fill="#2B6A9E"/>
-    <rect x="70" y="226" width="180" height="44" fill="#E4E2DA"/><rect x="66" y="262" width="188" height="8" fill="#2F6FD6"/>
-    <rect x="70" y="182" width="180" height="44" fill="#E4E2DA"/><rect x="66" y="218" width="188" height="8" fill="#D94C8A"/>
-    <rect x="70" y="138" width="180" height="44" fill="#E4E2DA"/><rect x="66" y="174" width="188" height="8" fill="#7B4BC4"/>
-    <rect x="70" y="94" width="180" height="44" fill="#E4E2DA"/><rect x="66" y="130" width="188" height="8" fill="#1E7A52"/>
-    ${[0, 1, 2, 3].map((f) => [0, 1, 2, 3].map((w) => `<rect x="${86 + w * 40}" y="${104 + f * 44}" width="22" height="22" fill="#22384C"/>`).join('')).join('')}
-    <rect x="64" y="86" width="192" height="10" fill="#5D9A45"/>
-    <path d="M100 86 L112 50 L124 86 Z M150 86 L164 40 L178 86 Z" fill="#1E5A42"/>
-    <rect x="200" y="70" width="40" height="8" fill="#1B2A44" transform="rotate(-12 220 74)"/>`);
-
+  S.schoolModel = svg(420, 420, `
+    <rect x="20" y="300" width="380" height="24" fill="#7A5232"/>
+    <rect x="44" y="324" width="18" height="96" fill="#5E3E25"/><rect x="358" y="324" width="18" height="96" fill="#5E3E25"/>
+    <path d="M30 300 L390 300 L360 250 L60 250 Z" fill="#6F8F55"/><path d="M30 300 L390 300 L390 308 L30 308 Z" fill="#3E2C1F"/>
+    <path d="M120 300 L150 250 L170 250 L150 300 Z" fill="#7A7F82"/>
+    <rect x="70" y="214" width="130" height="50" fill="#D9C09A"/><path d="M64 214 L206 214 L190 196 L80 196 Z" fill="#B9472F"/>
+    ${[0, 1, 2, 3, 4].map((i) => `<rect x="${80 + i * 24}" y="226" width="12" height="10" fill="#33505F"/><rect x="${80 + i * 24}" y="244" width="12" height="10" fill="#33505F"/>`).join('')}
+    <rect x="200" y="200" width="120" height="64" fill="#D9C09A"/><path d="M194 200 L326 200 L312 180 L208 180 Z" fill="#B9472F"/>
+    ${[0, 1, 2, 3].map((i) => `<rect x="${212 + i * 26}" y="212" width="12" height="12" fill="#33505F"/><rect x="${212 + i * 26}" y="236" width="12" height="12" fill="#33505F"/>`).join('')}
+    <rect x="316" y="196" width="50" height="68" fill="#D9C09A"/><path d="M312 196 L370 196 L341 170 Z" fill="#B9472F"/><circle cx="341" cy="166" r="8" fill="#D8A640"/>
+    ${[0, 1].map((i) => `<rect x="${326 + i * 18}" y="210" width="10" height="14" fill="#33505F"/><rect x="${326 + i * 18}" y="236" width="10" height="14" fill="#33505F"/>`).join('')}
+    <path d="M86 270 L96 250 L106 270 Z M260 276 L272 252 L284 276 Z M368 282 L378 262 L388 282 Z" fill="#2F5D3A"/>
+    <circle cx="52" cy="280" r="12" fill="#3F7446"/><circle cx="230" cy="284" r="10" fill="#3F7446"/>`);
   S.students = svg(520, 420, `
     ${[[70, '#2F6FD6'], [170, '#D94C8A'], [270, '#7B4BC4'], [370, '#1E7A52'], [455, '#B3261E']].map(([x, c], i) => {
       const h = 330 + (i % 2) * 20;

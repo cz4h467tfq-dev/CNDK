@@ -247,7 +247,7 @@
         { wall: 'N', at: 750, y: -500, w: 1400, h: 200, html: ART.S.bunting },
       ],
       props: [
-        { u: 750, v: 480, w: 320, h: 420, art: ART.S.schoolModel },
+        { u: 750, v: 480, w: 420, h: 420, art: ART.S.schoolModel },
         { u: 420, v: 1180, w: 520, h: 420, art: ART.S.students },
         { u: 170, v: 170, w: 200, h: 300, art: ART.S.plant },
         { u: 1330, v: 170, w: 200, h: 300, art: ART.S.plant },
@@ -257,14 +257,14 @@
         { look: ['P', 1], title: 'Our ten', ar: 'فريقنا', html: `
           <p>Ten students from our school join the four international teams, two or three in each.</p>
           <div class="roster">${Array.from({ length: 10 }, () => `<span>${T('[Name]')}</span>`).join('')}</div>` },
-        { look: ['P', 0], title: 'Our future school', ar: 'مدرسة المستقبل', html: `
-          <p>Four international teams, four floors, one Eco-Future School:</p>
+        { look: ['P', 0], title: 'Our school in 3D', ar: 'مدرستنا', html: `
+          <p>This is our real campus in Kfarchima as a 3D model: the main building with its two rotundas, the chapel, the classroom wings, the gate and the sports court.</p>
+          <p><button type="button" class="act red" data-ar>Open it and place it on your table</button></p>
+          <p>In WELNOVA, four international teams will design the floors of a future school:</p>
           <ol class="floors">
             <li class="c1">Inclusion &amp; Accessibility</li><li class="c2">Anti-Bullying &amp; Well-being</li>
             <li class="c3">Digital Learning &amp; Innovation</li><li class="c4">Environment &amp; Sustainability</li>
-          </ol>
-          <p>Plus a rooftop garden and a basement that collects rainwater.</p>
-          <p><button type="button" class="act red" data-ar>See it in 3D and AR</button></p>` },
+          </ol>` },
         { look: ['N', 750, -500], title: 'Ahlan wa sahlan', ar: 'أهلا وسهلا', html: `
           <p class="big-ar" lang="ar">أهلا وسهلا</p>
           <p>Welcome, friends from <b>Ukraine, Bulgaria and Turkey</b>. We can’t wait to meet you and design our future school together.</p>
@@ -556,6 +556,12 @@
     annaGoal.x = Math.max(x0 + 140, Math.min(x0 + 3 * S - 140, pt.x - fx * back - rx * 230));
     annaGoal.z = Math.max(S + 140, Math.min(4 * S - 140, pt.z - fz * back - rz * 230));
     annaGoal.y = Math.min(-300, pt.y - 40);
+    // never float right up against the camera
+    const ax = annaGoal.x - cam.x, az = annaGoal.z - cam.z, ad = Math.hypot(ax, az) || 1;
+    if (ad < 480) {
+      annaGoal.x = Math.max(x0 + 140, Math.min(x0 + 3 * S - 140, cam.x + ax / ad * 480));
+      annaGoal.z = Math.max(S + 140, Math.min(4 * S - 140, cam.z + az / ad * 480));
+    }
   }
 
   function idleAnna() {
