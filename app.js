@@ -618,6 +618,7 @@
   const cardAr = document.getElementById('card-ar');
   const cardStep = document.getElementById('card-step');
   const btnNext = document.getElementById('card-next');
+  const btnHear = document.getElementById('card-hear');
   let readTimer = null;
 
   function openCard(room, poi, idx, total) {
@@ -630,24 +631,72 @@
     card.hidden = false;
     card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
 
-    // you have to read it: Next waits about as long as it takes to read the card
+    // you have to read it (and hear it): Next waits for the reading time, or for Anna's recording to end
     const words = (poi.title + ' ' + cardBody.textContent).split(/\s+/).filter(Boolean).length;
-    const ms = tour && !tour.replay ? Math.max(2500, Math.min(9000, words * 230)) : 500;
+    const forced = tour && !tour.replay;
+    const readMs = forced ? Math.max(2500, Math.min(9000, words * 230)) : 500;
+    const clip = voiceFor(room, idx);
+    btnHear.hidden = !clip;
+    let ms = readMs;
+    if (clip && voiceOn) {
+      if (forced) ms = Math.max(readMs, clip.s * 1000 + 300);
+      playVoice(clip, () => { if (forced) armNext(readMs); });   // could not play: fall back to reading time
+    } else {
+      stopVoice();
+    }
+    armNext(ms);
+    cardBody.scrollTop = 0;
+  }
+
+  function armNext(ms) {
     btnNext.disabled = true;
     btnNext.style.setProperty('--wait', ms + 'ms');
     btnNext.classList.remove('filling'); void btnNext.offsetWidth; btnNext.classList.add('filling');
     clearTimeout(readTimer);
     readTimer = setTimeout(() => { btnNext.disabled = false; btnNext.focus({ preventScroll: true }); }, ms);
-    cardBody.scrollTop = 0;
   }
 
   function closeCard() {
     card.hidden = true;
     cardOpen = false;
     clearTimeout(readTimer);
+    stopVoice();
   }
 
+  /* ---------- Anna's voice: recordings in audio/<room>-<card>.m4a ---------- */
+  const VOICE = {"1-1": 30.5, "1-2": 32.7, "1-3": 21.0, "2-1": 32.7, "2-2": 20.4, "2-3": 23.2, "3-1": 24.2, "3-2": 23.5, "4-1": 28.4, "4-2": 21.6, "4-3": 20.8, "5-1": 32.0, "5-2": 17.8, "5-3": 19.7, "6-1": 49.3, "6-2": 27.1, "6-3": 26.5, "7-1": 34.2, "7-2": 31.4, "7-3": 15.0};
+  const voiceEl = new Audio();
+  voiceEl.preload = 'auto';
+  let voiceOn = true;
+  const voiceFor = (room, idx) => {
+    const key = `${ROOMS.indexOf(room) + 1}-${idx + 1}`;
+    return VOICE[key] ? { src: `audio/${key}.m4a`, s: VOICE[key] } : null;
+  };
+  function playVoice(clip, onFail) {
+    voiceEl.pause();
+    if (!voiceEl.src.endsWith(clip.src)) voiceEl.src = clip.src;
+    voiceEl.currentTime = 0;
+    const p = voiceEl.play();
+    if (p && p.catch) p.catch(() => { if (onFail) onFail(); });
+  }
+  function stopVoice() { voiceEl.pause(); }
+  const btnVoice = document.getElementById('btn-voice');
+  const setVoiceLabel = () => { btnVoice.textContent = voiceOn ? 'Anna’s voice: on' : 'Anna’s voice: off'; btnVoice.setAttribute('aria-pressed', String(voiceOn)); };
+  setVoiceLabel();
+  btnVoice.addEventListener('click', () => { voiceOn = !voiceOn; setVoiceLabel(); if (!voiceOn) stopVoice(); });
+  // the next room's first recording loads while you read
+  voiceEl.addEventListener('ended', () => {
+    if (!tour) return;
+    const next = voiceFor(ROOMS[tour.room], tour.idx + 1) || voiceFor(ROOMS[Math.min(ROOMS_N - 1, tour.room + 1)], 0);
+    if (next) { const pre = new Audio(); pre.preload = 'auto'; pre.src = next.src; }
+  });
+
   btnNext.addEventListener('click', () => { if (!btnNext.disabled) nextPoi(); });
+  btnHear.addEventListener('click', () => {
+    const room = ROOMS[tour ? tour.room : currentRoom];
+    const clip = tour && voiceFor(room, tour.idx);
+    if (clip) playVoice(clip);
+  });
   addEventListener('keydown', (e) => {
     if (!cardOpen || card.hidden) return;
     if ((e.key === 'Enter' || e.key === ' ') && !btnNext.disabled && !e.target.closest('button:not(#card-next), a, iframe')) { e.preventDefault(); nextPoi(); }
@@ -943,6 +992,10 @@
     document.getElementById('intro').classList.add('gone');
     document.getElementById('hud').hidden = false;
     audio();
+    // iPhone only lets a page play sound it started from a tap: start (and stop) Anna's player now
+    voiceEl.src = 'audio/1-1.m4a';
+    const p = voiceEl.play();
+    if (p && p.then) p.then(() => voiceEl.pause()).catch(() => {});
     showToast(ROOMS[currentRoom]);
   });
 

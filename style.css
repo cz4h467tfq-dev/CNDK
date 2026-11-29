@@ -287,3 +287,4 @@ model-viewer { width: 100%; height: min(62vh, 560px); background: radial-gradien
   .flat .strings span.hit { animation: none; }
   #card-next.filling::before { animation: none; }
 }
+#card-next { margin-left: auto; }
