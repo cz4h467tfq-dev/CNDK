@@ -692,6 +692,8 @@
   });
 
   btnNext.addEventListener('click', () => { if (!btnNext.disabled) nextPoi(); });
+  // Skip: go to the next card straight away, without waiting for the reading time or the voice
+  document.getElementById('card-skip').addEventListener('click', () => { if (cardOpen) nextPoi(); });
   btnHear.addEventListener('click', () => {
     const room = ROOMS[tour ? tour.room : currentRoom];
     const clip = tour && voiceFor(room, tour.idx);
