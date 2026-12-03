@@ -7,3 +7,5 @@ A first-person walk through a Lebanese house in Kfarchima, built for the eTwinni
 - "Read as page" shows all the content as a normal scrolling page.
 
 **To finish:** replace the yellow `[ ]` placeholders in `app.js` (school year, students, languages, teacher letter, student names, photos) and add the official eTwinning logo.
+
+**Page version:** `page.html` shows the same rooms and cards as one scrolling page, with the voice-overs (`page.js`, `page.css`). Room content lives in `content.js` and the oud and drum sounds in `sound.js`, shared by both versions.

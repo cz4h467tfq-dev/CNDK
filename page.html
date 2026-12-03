@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayt Kfarchima, the page – WELNOVA, Lebanon</title>
+<meta name="description" content="WELNOVA Week 1 from Kfarchima, Lebanon: our country, our town, our school and our teacher, with Anna the ghost's voice-overs.">
+<meta name="theme-color" content="#123D2C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="page">
+    <a class="mark" href="#top">Bayt Kfarchima</a>
+    <nav id="room-nav" aria-label="Rooms"></nav>
+    <a class="go" href="index.html">3D house</a>
+  </div>
+</header>
+
+<main>
+  <section class="open" id="top">
+    <div class="page">
+      <div>
+        <p class="ar" lang="ar">أهلا من كفرشيما</p>
+        <h1>Hello from Kfarchima, Lebanon</h1>
+        <p>This is the WELNOVA Week 1 introduction from Collège Notre-Dame des Sœurs Antonines, as one page. Anna, the ghost of our old house, and our teacher tell you about our country, our town and our school.</p>
+        <div class="acts">
+          <button type="button" class="btn red" id="play-all">Listen from the start</button>
+          <a class="btn line" href="index.html">Walk through the 3D house</a>
+        </div>
+      </div>
+      <div class="anna-big" id="anna-big"></div>
+    </div>
+  </section>
+
+  <div id="rooms"></div>
+
+  <section class="close">
+    <div class="page">
+      <p class="ar" lang="ar">أهلا وسهلا</p>
+      <p>Welcome, friends. We can’t wait to meet you and design our future school together.</p>
+      <div class="langs"><span lang="ar">لبنان</span><span lang="uk">Україна</span><span lang="bg">България</span><span lang="tr">Türkiye</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="page">
+    <span>WELNOVA eTwinning project · Collège Notre-Dame des Sœurs Antonines – Kfarchima · 2026–2027</span>
+    <span>Sources: Wikipedia, National News Agency, Enfants du Soleil, Régie Libanaise. Map © OpenStreetMap contributors.</span>
+  </div>
+</footer>
+
+<dialog id="ar-dialog" aria-labelledby="ar-title">
+  <div class="head"><h2 id="ar-title">Our school, in your room</h2><button type="button" class="x" data-close>Close</button></div>
+  <model-viewer id="school-model" src="assets/school-campus.glb" alt="3D model of our campus in Kfarchima: stone buildings with red roofs, two round towers with gold domes, a chapel, a sports court and trees"
+    ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" camera-controls touch-action="pan-y"
+    auto-rotate auto-rotate-delay="2500" rotation-per-second="10deg" shadow-intensity="1" exposure="1.1"
+    camera-orbit="200deg 58deg 1.25m" min-camera-orbit="auto 10deg 0.25m" max-camera-orbit="auto 85deg 2.5m">
+    <button slot="hotspot-main" class="hotspot" data-position="0.064 0.085 0.048" data-normal="0 1 0">Main building</button>
+    <button slot="hotspot-rot" class="hotspot" data-position="0.172 0.088 0.036" data-normal="0 1 0">Rotunda</button>
+    <button slot="hotspot-chapel" class="hotspot" data-position="-0.024 0.076 -0.104" data-normal="0 1 0">Chapel</button>
+    <button slot="hotspot-court" class="hotspot" data-position="-0.216 0.03 0.072" data-normal="0 1 0">Sports court</button>
+    <button slot="hotspot-gate" class="hotspot" data-position="0.016 0.036 -0.18" data-normal="0 1 0">Main gate</button>
+    <button slot="ar-button" class="ar-launch">View in your room</button>
+  </model-viewer>
+  <p class="note" id="ar-note">AR works on phones and tablets: Quick Look on iPhone, Scene Viewer on Android.</p>
+</dialog>
+
+<script src="art.js"></script>
+<script src="content.js"></script>
+<script src="sound.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

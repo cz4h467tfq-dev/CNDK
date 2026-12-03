@@ -225,6 +225,7 @@ button { font: inherit; cursor: pointer; }
 .intro-sub { margin-top: 16px; font-size: 19px; line-height: 1.6; color: #D7E0DB; max-width: 34em; }
 .intro-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 .intro-buttons button { padding: 14px 22px; font-size: 17px; font-weight: 600; background: transparent; color: var(--stone); border: 1px solid rgba(236, 237, 230, .5); }
+.intro-buttons a.as-btn { display: inline-flex; align-items: center; padding: 14px 22px; font-size: 17px; font-weight: 600; color: var(--stone); border: 1px solid rgba(236, 237, 230, .5); text-decoration: none; }
 .intro-buttons button.primary { background: var(--tile); border-color: var(--tile); color: #fff; }
 .intro-keys { margin-top: 22px; font-size: 15px; color: #B9C6C0; line-height: 1.6; }
 .intro-foot { margin-top: 34px; font-size: 13px; color: #8FA099; }
