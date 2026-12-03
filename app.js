@@ -21,20 +21,29 @@
         { wall: 'S', at: 750, y: -360, w: 900, h: 360, html: ART.W.noticeboard, txt: true },
       ],
       props: [
-        { u: 420, v: 520, w: 120, h: 260, y: -H + 130, art: ART.S.lantern },
+        { u: 760, v: 560, w: 120, h: 260, y: -H + 130, art: ART.S.lantern },
         { u: 1080, v: 520, w: 120, h: 260, y: -H + 130, art: ART.S.lantern },
         { u: 170, v: 180, w: 200, h: 300, art: ART.S.plant },
         { u: 1330, v: 180, w: 200, h: 300, art: ART.S.plant },
+        { u: 420, v: 470, w: 520, h: 360, art: ART.S.teacherDesk },
       ],
       pois: [
-        { look: ['N', 750, -380], title: 'Ahlan! I’m Anna', ar: 'أنا آنا', html: `
+        { look: ['N', 750, -380], voice: '1-1', title: 'Ahlan! I’m Anna', ar: 'أنا آنا', html: `
           <p>I’m the ghost of this old Lebanese house in Kfarchima, and I’ll be your guide.</p>
           <p>In every room I’ll point at something and tell you about it. Read each card, then the arch to the next room opens.</p>
           <p class="muted">Walk with W A S D or the arrow keys and drag to look. On a phone, your left thumb walks and your right thumb looks.</p>` },
-        { look: ['W', 750, -360], title: 'What is WELNOVA?', ar: 'ويلنوفا', html: `
+        { look: ['P', 4], title: 'A word from our teacher', ar: 'كلمة معلّمتنا', voice: '8-1', html: `
+          <div class="letter">
+            <p class="greet">Dear partners,</p>
+            <p><b>Who I am.</b> ${T('[Years of teaching, subjects and classes, earlier eTwinning projects]')}</p>
+            <p><b>What I enjoy.</b> ${T('[Interests outside the classroom]')}</p>
+            <p><b>What I hope WELNOVA brings.</b> ${T('[What she hopes students will gain]')}</p>
+            <p class="sig">Mary Safadi<small>English Department</small></p>
+          </div>` },
+        { look: ['W', 750, -360], voice: '1-2', title: 'What is WELNOVA?', ar: 'ويلنوفا', html: `
           <p><b>WELL</b> means well-being, happiness and a healthy school. <b>NOVA</b> means innovation and new beginnings.</p>
           <p>WELNOVA is an eTwinning project between schools in <b>Lebanon, Ukraine, Bulgaria and Turkey</b>. Students from all four countries work in mixed teams to design a happier, more inclusive, innovative and sustainable school.</p>` },
-        { look: ['S', 750, -360], title: 'This is Week 1', ar: 'الأسبوع الأول', html: `
+        { look: ['S', 750, -360], voice: '1-3', title: 'This is Week 1', ar: 'الأسبوع الأول', html: `
           <p>Week 1 runs from <b>23 to 29 November 2026</b>. Each school introduces:</p>
           <ul class="ticks"><li>its city</li><li>its school</li><li>its teacher</li><li>its parental consent forms</li></ul>
           <p class="muted">That’s exactly what this house shows. Follow me.</p>` },
@@ -52,7 +61,7 @@
         { u: 750, v: 750, w: 120, h: 260, y: -H + 130, art: ART.S.lantern },
       ],
       pois: [
-        { look: ['P', 0], title: 'The cedar', ar: 'الأرزة', html: `
+        { look: ['P', 0], voice: '2-1', title: 'The cedar', ar: 'الأرزة', html: `
           <p>The green cedar tree stands in the middle of the Lebanese flag. Cedars grow high on Mount Lebanon, and some are thousands of years old.</p>
           <div class="four">
             <div><strong>Beirut</strong><span>our capital</span></div>
@@ -60,10 +69,10 @@
             <div><strong>Arabic</strong><span>with French and English spoken widely</span></div>
             <div><strong>10,452 km²</strong><span>a small country</span></div>
           </div>` },
-        { look: ['N', 750, -330], title: 'Sea and mountains', ar: 'بحر وجبل', html: `
+        { look: ['N', 750, -330], voice: '2-2', title: 'Sea and mountains', ar: 'بحر وجبل', html: `
           <p>Lebanon sits on the eastern shore of the Mediterranean. Behind the coast, Mount Lebanon rises steeply.</p>
           <p>On a winter day you can swim in the sea in the morning and see snow on the mountains in the afternoon.</p>` },
-        { look: ['S', 750, -360], title: 'Byblos and the alphabet', ar: 'جبيل', html: `
+        { look: ['S', 750, -360], voice: '2-3', title: 'Byblos and the alphabet', ar: 'جبيل', html: `
           <p>Byblos, north of Beirut, is one of the oldest cities in the world that people have lived in without a break.</p>
           <p>The Phoenicians who sailed from here used an alphabet that later shaped the Greek and Latin alphabets, the letters you are reading now.</p>` },
       ],
@@ -80,7 +89,7 @@
         { u: 1320, v: 1300, w: 200, h: 300, art: ART.S.plant },
       ],
       pois: [
-        { look: ['N', 750, -360], title: 'Where we live', ar: 'وين ساكنين', html: `
+        { look: ['N', 750, -360], voice: '3-1', title: 'Where we live', ar: 'وين ساكنين', html: `
           <dl class="facts">
             <dt>Location</dt><dd>Baabda District, Mount Lebanon, southeast of Beirut and part of Greater Beirut</dd>
             <dt>Size</dt><dd>About 5 km², home to around 70,000 people</dd>
@@ -88,7 +97,7 @@
           </dl>
           <iframe class="map" title="Map of Kfarchima, Lebanon" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=35.505%2C33.800%2C35.560%2C33.832&amp;layer=mapnik&amp;marker=33.8153%2C35.5333"></iframe>
           <p class="muted"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kfarchima%2C%20Lebanon" target="_blank" rel="noopener">Open in Google Maps</a></p>` },
-        { look: ['S', 750, -330], title: 'The view from our hills', ar: 'المنظر', html: `
+        { look: ['S', 750, -330], voice: '3-2', title: 'The view from our hills', ar: 'المنظر', html: `
           <p>Kfarchima sits on the first hills above Beirut. From the rooftops you can see the Mediterranean, and the climate is mild most of the year.</p>
           <p>Our neighbours are Hadath, Choueifat, Baabda, and Bsous, which has a museum about Lebanon’s old silk industry.</p>` },
       ],
@@ -105,13 +114,13 @@
         { u: 750, v: 750, w: 120, h: 260, y: -H + 130, art: ART.S.lantern },
       ],
       pois: [
-        { look: ['N', 750, -370], title: 'A town with a long memory', ar: 'ذاكرة طويلة', html: `
+        { look: ['N', 750, -370], voice: '4-1', title: 'A town with a long memory', ar: 'ذاكرة طويلة', html: `
           <p>Many civilizations passed through these hills, and each left something behind. Today most of the old traces sit under modern buildings.</p>
           <p>Christian and Muslim families live side by side in Kfarchima, and the town has seven churches from different traditions.</p>` },
-        { look: ['P', 0], title: 'Writers and thinkers', ar: 'كتّاب ومفكّرون', html: `
+        { look: ['P', 0], voice: '4-2', title: 'Writers and thinkers', ar: 'كتّاب ومفكّرون', html: `
           <p><b>Saleem Takla</b>, born in Kfarchima, co-founded <i>Al-Ahram</i> in Egypt, one of the best-known newspapers in the Arab world.</p>
           <p><b>Shibli Shumayyil</b>, a doctor and philosopher, also came from here, and so did the poet <b>Ilyas Farhat</b>.</p>` },
-        { look: ['P', 1], title: 'Made in Kfarchima', ar: 'صُنع هنا', html: `
+        { look: ['P', 1], voice: '4-3', title: 'Made in Kfarchima', ar: 'صُنع هنا', html: `
           <p>Kfarchima is a working town. Its factories make ceramics, paper and cardboard, dairy products, sweets, marble and soap.</p>
           <p class="muted">Many of these end up in homes all over Lebanon.</p>` },
       ],
@@ -127,7 +136,7 @@
         { u: 1080, v: 330, w: 220, h: 300, art: ART.S.drum },
       ],
       pois: [
-        { look: ['P', 0], title: 'A town that sings', ar: 'بلدة تغنّي', html: `
+        { look: ['P', 0], voice: '5-1', title: 'A town that sings', ar: 'بلدة تغنّي', html: `
           <p>Ask anyone in Lebanon about Kfarchima and they will name a singer. All of these artists come from here:</p>
           <ul class="names">
             <li><b>Philemon Wehbe</b><span>composer who wrote songs for Fairouz</span></li>
@@ -136,11 +145,11 @@
             <li><b>Issam Rajji</b><span>worked with the Rahbani brothers</span></li>
             <li><b>Marie Sleiman</b><span>singer</span></li>
           </ul>` },
-        { look: ['P', 1], title: 'Play the oud', ar: 'العود', html: `
+        { look: ['P', 1], voice: '5-2', title: 'Play the oud', ar: 'العود', html: `
           <p>The oud is the king of Arabic instruments. Arabic music uses scales called <b>maqamat</b>. Here is <b>maqam Hijaz</b>: tap a string or play a phrase.</p>
           <div class="oud"><div class="strings" data-strings>${'<span></span>'.repeat(8)}</div><button type="button" class="act red" data-play>Play a phrase</button></div>
           <p class="notes" data-notes></p>` },
-        { look: ['P', 2], title: 'The derbakeh', ar: 'الدربكة', html: `
+        { look: ['P', 2], voice: '5-3', title: 'The derbakeh', ar: 'الدربكة', html: `
           <p>The derbakeh is a goblet-shaped drum. The deep sound in the middle is called <b>dum</b>, the sharp sound at the edge is <b>tek</b>.</p>
           <p>Try the most common Lebanese rhythm, <b>maqsoum</b>: dum tek – tek dum – tek –.</p>
           <p class="drumrow"><button type="button" class="act" data-dum>Dum</button> <button type="button" class="act" data-tek>Tek</button> <button type="button" class="act red" data-rhythm>Play maqsoum</button></p>` },
@@ -158,7 +167,7 @@
         { u: 750, v: 700, w: 120, h: 260, y: -H + 130, art: ART.S.lantern },
       ],
       pois: [
-        { look: ['P', 0], title: 'Mezze: many small plates', ar: 'مازة', html: `
+        { look: ['P', 0], voice: '6-1', title: 'Mezze: many small plates', ar: 'مازة', html: `
           <p>A Lebanese meal is shared. The table fills with small dishes and everyone takes a little of each. Tap a plate to taste it.</p>
           <div class="plates">
             <button type="button" class="plate" data-plate><span class="fr"><span lang="ar">منقوشة</span><b>Manakish</b></span><span class="bk">Flatbread with za’atar and olive oil. Breakfast for most of Lebanon.</span></button>
@@ -166,7 +175,7 @@
             <button type="button" class="plate" data-plate><span class="fr"><span lang="ar">حمص</span><b>Hummus</b></span><span class="bk">Chickpeas and tahini, shared with bread at almost every meal.</span></button>
             <button type="button" class="plate" data-plate><span class="fr"><span lang="ar">كنافة</span><b>Knefeh</b></span><span class="bk">Warm sweet cheese pastry with syrup, often in a sesame bun.</span></button>
           </div>` },
-        { look: ['N', 750, -430], title: 'The spice shelf', ar: 'رفّ البهارات', html: `
+        { look: ['N', 750, -430], voice: '6-2', title: 'The spice shelf', ar: 'رفّ البهارات', html: `
           <p>Every Lebanese kitchen has jars like these:</p>
           <dl class="facts">
             <dt lang="ar">زعتر</dt><dd><b>Za’atar</b>: wild thyme with sesame and sumac, for manakish</dd>
@@ -174,7 +183,7 @@
             <dt lang="ar">دبس</dt><dd><b>Dibs</b>: thick grape or carob molasses</dd>
             <dt lang="ar">برغل</dt><dd><b>Bulgur</b>: cracked wheat, for tabbouleh and kibbeh</dd>
           </dl>` },
-        { look: ['P', 1], title: 'A cup of welcome', ar: 'قهوة', html: `
+        { look: ['P', 1], voice: '6-3', title: 'A cup of welcome', ar: 'قهوة', html: `
           <p>Lebanese coffee is boiled in a small pot called a <b>rakweh</b>, often with cardamom, and served in tiny cups.</p>
           <p>Offering coffee to a guest is how Lebanese people say welcome.</p>
           <p class="muted">Question for our partners: what do you offer a guest in Ukraine, Bulgaria and Turkey?</p>` },
@@ -192,7 +201,7 @@
         { u: 1300, v: 1220, w: 260, h: 300, art: ART.S.schoolbag },
       ],
       pois: [
-        { look: ['N', 750, -390], title: 'Collège Notre Dame des Sœurs Antonines', ar: 'مدرستنا', html: `
+        { look: ['N', 750, -390], voice: '7-1', title: 'Collège Notre Dame des Sœurs Antonines', ar: 'مدرستنا', html: `
           <p>Our school in Kfarchima, also called Antonines Sisters High School.</p>
           <dl class="facts">
             <dt>Founded by</dt><dd>The Congregation of the Antonine Sisters, a Lebanese order that runs schools across the country</dd>
@@ -201,18 +210,18 @@
             <dt>Students</dt><dd>About ${T('[number]')}</dd>
             <dt>Languages</dt><dd>${T('[Arabic, French, English]')}</dd>
           </dl>` },
-        { look: ['P', 0], title: 'What we learn here', ar: 'قيمنا', html: `
+        { look: ['P', 0], voice: '7-2', title: 'What we learn here', ar: 'قيمنا', html: `
           <p>The school puts moral and spiritual growth alongside academic learning.</p>
           <p>There are clubs, activities and field trips. In 2023, 73 students from Grades 9 and 12 visited a national institution to learn how it supports Lebanon’s economy.</p>
           <p class="muted">A school app sends families news, timetables, homework and announcements.</p>` },
-        { look: ['S', 750, -370], title: 'Inside the school', ar: 'جولة', html: `
+        { look: ['S', 750, -370], voice: '7-3', title: 'Inside the school', ar: 'جولة', html: `
           <p>Photos of the building, a classroom and the courtyard go here.</p>
           <p>${T('[Add the photos]')}</p>
           <p class="muted">All photos show spaces and hands at work, never students’ faces.</p>` },
       ],
     },
     {
-      id: 'teacher', en: 'Teacher & consent', ar: 'معلّمتنا',
+      id: 'teacher', en: 'Consent', ar: 'موافقة الأهل',
       decor: [
         { wall: 'N', at: 750, y: -330, w: 470, h: 640, html: ART.W.window },
       ],
@@ -222,14 +231,6 @@
         { u: 220, v: 230, w: 360, h: 520, art: ART.S.bookshelf },
       ],
       pois: [
-        { look: ['P', 0], title: 'A letter from our teacher', ar: 'رسالة', html: `
-          <div class="letter">
-            <p class="greet">Dear partners,</p>
-            <p><b>Who I am.</b> ${T('[Years of teaching, subjects and classes, earlier eTwinning projects]')}</p>
-            <p><b>What I enjoy.</b> ${T('[Interests outside the classroom]')}</p>
-            <p><b>What I hope WELNOVA brings.</b> ${T('[What she hopes students will gain]')}</p>
-            <p class="sig">Mary Safadi<small>English Department</small></p>
-          </div>` },
         { look: ['P', 1], title: 'Parental consent', ar: 'موافقة الأهل', html: `
           <p>Every student joins with written permission from their parents, on a form written in English.</p>
           <ol class="process">
@@ -265,7 +266,7 @@
             <li class="c1">Inclusion &amp; Accessibility</li><li class="c2">Anti-Bullying &amp; Well-being</li>
             <li class="c3">Digital Learning &amp; Innovation</li><li class="c4">Environment &amp; Sustainability</li>
           </ol>` },
-        { look: ['N', 750, -500], title: 'Ahlan wa sahlan', ar: 'أهلا وسهلا', html: `
+        { look: ['N', 750, -500], voice: '9-3', title: 'Ahlan wa sahlan', ar: 'أهلا وسهلا', html: `
           <p class="big-ar" lang="ar">أهلا وسهلا</p>
           <p>Welcome, friends from <b>Ukraine, Bulgaria and Turkey</b>. We can’t wait to meet you and design our future school together.</p>
           <p class="muted">You’ve seen the whole house. Walk around as much as you like, or tap me to hear any room again.</p>` },
@@ -669,8 +670,9 @@
   voiceEl.preload = 'auto';
   let voiceOn = true;
   const voiceFor = (room, idx) => {
-    const key = `${ROOMS.indexOf(room) + 1}-${idx + 1}`;
-    return VOICE[key] ? { src: `audio/${key}.m4a`, s: VOICE[key] } : null;
+    const poi = room && room.pois[idx];
+    const key = poi && poi.voice;
+    return key && VOICE[key] ? { src: `audio/${key}.m4a`, s: VOICE[key] } : null;
   };
   function playVoice(clip, onFail) {
     voiceEl.pause();
