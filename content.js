@@ -23,10 +23,10 @@ window.BAYT_ROOMS = (() => {
       pois: [
         { look: ['P', 5], title: 'A word from our teacher', ar: 'كلمة معلّمتنا', voice: '8-1', html: `
           <div class="letter">
-            <p class="greet">Dear partners,</p>
-            <p><b>Who I am.</b> ${T('[Years of teaching, subjects and classes, earlier eTwinning projects]')}</p>
-            <p><b>What I enjoy.</b> ${T('[Interests outside the classroom]')}</p>
-            <p><b>What I hope WELNOVA brings.</b> ${T('[What she hopes students will gain]')}</p>
+            <p class="greet">Dear partners, hello from Kfarchima, Lebanon!</p>
+            <p>My name is Mary Safadi, and I teach English at Collège Notre-Dame des Sœurs Antonines. I have been teaching for 22 years, mostly grades 7 to 12, and this is my first eTwinning project.</p>
+            <p>Outside the classroom, like every Lebanese, I never say no to a good cup of coffee with friends.</p>
+            <p>What do I hope WELNOVA brings? I hope our students will gain confidence in speaking English, make real friends in Ukraine, Bulgaria and Turkey, and discover that their ideas can change their own school. Together, we will design a future school where everyone feels included, safe and happy.</p>
             <p class="sig">Mary Safadi<small>English Department</small></p>
           </div>` },
         { look: ['N', 750, -380], voice: '1-1', title: 'Ahlan! I’m Anna', ar: 'أنا آنا', html: `
