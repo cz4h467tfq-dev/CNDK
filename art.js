@@ -144,6 +144,30 @@ window.ART = (() => {
     ${[0, 1].map((i) => `<rect x="${326 + i * 18}" y="210" width="10" height="14" fill="#33505F"/><rect x="${326 + i * 18}" y="236" width="10" height="14" fill="#33505F"/>`).join('')}
     <path d="M86 270 L96 250 L106 270 Z M260 276 L272 252 L284 276 Z M368 282 L378 262 L388 282 Z" fill="#2F5D3A"/>
     <circle cx="52" cy="280" r="12" fill="#3F7446"/><circle cx="230" cy="284" r="10" fill="#3F7446"/>`);
+  /* the teacher, drawn as a ghost in Anna's style: glasses, a bun, a green scarf and her red book */
+  S.teacher = svg(300, 400, `
+    <defs>
+      <radialGradient id="gt" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F1F5F8"/><stop offset="1" stop-color="#D7E2EA"/></radialGradient>
+    </defs>
+    <circle cx="150" cy="44" r="26" fill="#3B2418"/>
+    <path d="M150 64 C210 64 238 112 238 168 L238 352 Q222 334 205 352 Q188 370 171 352 Q154 334 137 352 Q120 370 103 352 Q86 334 69 352 Q60 362 62 352 L62 168 C62 112 90 64 150 64 Z" fill="url(#gt)" opacity=".96"/>
+    <path d="M78 140 Q84 76 150 72 Q216 76 222 140 Q200 100 150 98 Q100 100 78 140 Z" fill="#3B2418"/>
+    <path d="M232 178 Q258 160 266 130" stroke="#F1F5F8" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <circle cx="268" cy="124" r="13" fill="#FFFFFF"/>
+    <path d="M262 112 L260 100 M270 110 L272 98" stroke="#E9EFF3" stroke-width="6" stroke-linecap="round"/>
+    <g fill="none" stroke="#1B2430" stroke-width="4"><circle cx="124" cy="160" r="20"/><circle cx="176" cy="160" r="20"/><path d="M144 158 Q150 152 156 158"/></g>
+    <ellipse cx="124" cy="160" rx="10" ry="13" fill="#1B2430"/><ellipse cx="176" cy="160" rx="10" ry="13" fill="#1B2430"/>
+    <circle cx="128" cy="155" r="3.5" fill="#fff"/><circle cx="180" cy="155" r="3.5" fill="#fff"/>
+    <ellipse cx="102" cy="190" rx="11" ry="6" fill="#F4A9A0" opacity=".7"/><ellipse cx="198" cy="190" rx="11" ry="6" fill="#F4A9A0" opacity=".7"/>
+    <path d="M138 194 Q150 206 162 194" stroke="#1B2430" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M86 226 Q150 254 214 226 L210 246 Q150 272 90 246 Z" fill="#1E5A42"/>
+    <path d="M178 244 L196 300 L176 296 L168 250 Z" fill="#1E5A42"/>
+    <g transform="rotate(-10 96 288)">
+      <rect x="66" y="262" width="62" height="48" rx="3" fill="#B3261E"/><rect x="72" y="266" width="50" height="40" fill="#F7F5EE"/>
+      <path d="M97 266 L97 306" stroke="#B3261E" stroke-width="3"/>
+    </g>
+    <path d="M70 262 Q56 286 74 306" stroke="#E9EFF3" stroke-width="20" stroke-linecap="round" fill="none"/>`);
+
   S.students = svg(520, 420, `
     ${[[70, '#2F6FD6'], [170, '#D94C8A'], [270, '#7B4BC4'], [370, '#1E7A52'], [455, '#B3261E']].map(([x, c], i) => {
       const h = 330 + (i % 2) * 20;
