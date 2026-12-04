@@ -148,6 +148,21 @@
   const annaPos = { x: x0Of(0) + 1050, y: -430, z: S + 650 };
   const annaGoal = { ...annaPos };
 
+  /* ---------- the teacher: a ghost too, waiting behind her desk in the Welcome room ---------- */
+  const teach = board('ghost teach', 300, 400, 0, -330, 0, [], ART.teacher());
+  teach.inner.setAttribute('title', 'Mrs. Safadi');
+  const teachHome = (i = 0) => ({ x: x0Of(i) + 440, y: -330, z: S + 340 });
+  const teachPos = teachHome();
+  const teachGoal = { ...teachPos };
+  const sendTeacherHome = () => Object.assign(teachGoal, teachHome());
+
+  /* ---------- talking: mouths follow how loud the recording is (lipsync.js) ---------- */
+  const LIPS = window.BAYT_LIPS || {};
+  const mouths = { anna: [anna.inner.querySelector('.mo')], teacher: [teach.inner.querySelector('.mo')] };
+  const talkers = { anna: anna.inner, teacher: teach.inner };
+  let speaker = 'anna';
+  let mouthV = 0;
+
   /* =====================================================================
      CAMERA, RENDER, CULLING
      ===================================================================== */
@@ -169,6 +184,7 @@
     currentRoom = ri;
     for (const f of faces) {
       if (f.el === anna.el) continue;
+      if (f.el === teach.el) { f.el.classList.toggle('hidden', ri > 1); continue; }
       const d = Math.min(...f.rooms.map((k) => Math.abs(k - ri)));
       f.el.classList.toggle('hidden', d > 1);
     }
@@ -184,6 +200,21 @@
     for (const k of ['x', 'y', 'z']) annaPos[k] += (annaGoal[k] - annaPos[k]) * 0.06;   // Anna drifts towards her goal
     anna.x = annaPos.x; anna.z = annaPos.z;
     anna.y = annaPos.y + (REDUCED ? 0 : Math.sin(t / 420) * 14);
+    for (const k of ['x', 'y', 'z']) teachPos[k] += (teachGoal[k] - teachPos[k]) * 0.05;
+    teach.x = teachPos.x; teach.z = teachPos.z;
+    teach.y = teachPos.y + (REDUCED ? 0 : Math.sin(t / 510 + 1.7) * 12);
+    // the speaking ghost's mouth opens with the loudness of her recording
+    let target = 0;
+    if (!voiceEl.paused) {
+      const m = /audio\/([^/?]+)\.m4a/.exec(voiceEl.src), env = m && LIPS[m[1]];
+      if (env) target = (+env[Math.floor(voiceEl.currentTime / 0.08)] || 0) / 9;
+    }
+    mouthV += (target - mouthV) * 0.45;
+    for (const who of ['anna', 'teacher']) {
+      const v = who === speaker ? mouthV : 0;
+      for (const mo of mouths[who]) if (mo) mo.style.transform = `scaleY(${v.toFixed(2)})`;
+      talkers[who].classList.toggle('talking', who === speaker && !voiceEl.paused);
+    }
     const turn = `rotateY(${-cam.yaw}rad)`;
     for (const b of boards) {
       if (b.el.classList.contains('hidden')) continue;
@@ -242,14 +273,16 @@
     tween = { from: { ...cam }, to: target, t: 0, dur: Math.min(2.2, 0.6 + Math.abs(i - roomAt(cam.x)) * 0.25) };
   }
 
-  function lookAt(px, py, pz, then) {
-    const dx = px - cam.x, dz = pz - cam.z;
+  function lookAt(px, py, pz, then, from) {
+    const cx = from ? from.x : cam.x, cz = from ? from.z : cam.z;
+    const dx = px - cx, dz = pz - cz;
     let yaw = Math.atan2(dx, -dz);
     while (yaw - cam.yaw > Math.PI) yaw -= 2 * Math.PI;
     while (yaw - cam.yaw < -Math.PI) yaw += 2 * Math.PI;
     // aim a little low so the thing sits in the upper part of the screen, above Anna's card
     const pitch = Math.max(-0.6, Math.min(0.5, Math.atan2(-(py + EYE), Math.hypot(dx, dz)) - 0.22));
-    const to = { x: cam.x, z: cam.z, yaw, pitch };
+    if (from && from.yawOff) yaw += from.yawOff;
+    const to = { x: cx, z: cz, yaw, pitch: from && from.pitch != null ? from.pitch : pitch };
     if (REDUCED) { Object.assign(cam, to); if (then) then(); return; }
     tween = { from: { ...cam }, to, t: 0, dur: 0.75, then };
   }
@@ -284,30 +317,34 @@
   function poiPoint(i, poi) {
     const [kind, a, b] = poi.look;
     if (kind === 'P') { const p = ROOMS[i].props[a]; return { x: p.x, y: p.yy, z: p.z }; }
+    if (kind === 'T') { const h = teachHome(i); return { x: h.x, y: -330, z: h.z }; }
     const s = wallSpot(i, kind, a);
     return { x: s.x, y: b, z: s.z };
   }
 
-  function placeAnnaBeside(pt) {
+  // put a ghost between you and the thing, a little to one side (side: -1 = Anna's usual spot, +1 = the other side)
+  function placeBeside(goal, pt, side = -1, spread = 230, near = 480) {
     const dx = pt.x - cam.x, dz = pt.z - cam.z, d = Math.hypot(dx, dz) || 1;
     const fx = dx / d, fz = dz / d;           // towards the thing
     const rx = -fz, rz = fx;                  // to its right, seen from the camera
     const back = Math.min(380, d * 0.45);
     const x0 = x0Of(currentRoom);
-    annaGoal.x = Math.max(x0 + 140, Math.min(x0 + 3 * S - 140, pt.x - fx * back - rx * 230));
-    annaGoal.z = Math.max(S + 140, Math.min(4 * S - 140, pt.z - fz * back - rz * 230));
-    annaGoal.y = Math.min(-300, pt.y - 40);
+    goal.x = Math.max(x0 + 140, Math.min(x0 + 3 * S - 140, pt.x - fx * back + side * rx * spread));
+    goal.z = Math.max(S + 140, Math.min(4 * S - 140, pt.z - fz * back + side * rz * spread));
+    goal.y = Math.min(-300, pt.y - 40);
     // never float right up against the camera
-    const ax = annaGoal.x - cam.x, az = annaGoal.z - cam.z, ad = Math.hypot(ax, az) || 1;
-    if (ad < 480) {
-      annaGoal.x = Math.max(x0 + 140, Math.min(x0 + 3 * S - 140, cam.x + ax / ad * 480));
-      annaGoal.z = Math.max(S + 140, Math.min(4 * S - 140, cam.z + az / ad * 480));
+    const ax = goal.x - cam.x, az = goal.z - cam.z, ad = Math.hypot(ax, az) || 1;
+    if (ad < near) {
+      goal.x = Math.max(x0 + 140, Math.min(x0 + 3 * S - 140, cam.x + ax / ad * near));
+      goal.z = Math.max(S + 140, Math.min(4 * S - 140, cam.z + az / ad * near));
     }
   }
+  const placeAnnaBeside = (pt) => placeBeside(annaGoal, pt, -1);
 
   function idleAnna() {
     const x0 = x0Of(currentRoom);
     annaGoal.x = x0 + 1150; annaGoal.z = S + 520; annaGoal.y = -440;
+    sendTeacherHome();
   }
 
   function checkTourStart() {
@@ -323,17 +360,45 @@
     showPoi();
   }
 
+  let wideCard = false;
   function showPoi() {
     const room = ROOMS[tour.room];
     const poi = room.pois[tour.idx];
     const pt = poiPoint(tour.room, poi);
     keys.clear(); move.f = move.s = 0;
     cardOpen = true;
-    placeAnnaBeside(pt);
+    const byTeacher = poi.speaker === 'teacher';
+    // the teacher floats out from behind her desk and comes to stand next to Anna
+    const placeBoth = () => {
+      if (!byTeacher) { placeAnnaBeside(pt); sendTeacherHome(); return; }
+      // the teacher floats out in front of her desk; Anna comes to her side, both facing you
+      const h = teachHome(tour.room);
+      const dx = cam.x - h.x, dz = cam.z - h.z, d = Math.hypot(dx, dz) || 1;
+      const fx = dx / d, fz = dz / d, rx = fz, rz = -fx;
+      Object.assign(teachGoal, { x: h.x + fx * 90 - rx * 120, y: -400, z: h.z + fz * 90 - rz * 120 });
+      Object.assign(annaGoal, { x: h.x + fx * 130 + rx * 170, y: -420, z: h.z + fz * 130 + rz * 170 });
+    };
+    if (byTeacher) {
+      teach.inner.classList.remove('hello'); void teach.inner.offsetWidth; teach.inner.classList.add('hello');
+    }
+    // for the teacher, you step back a little so both ghosts fit above the card
+    let from = null;
+    if (byTeacher) {
+      const h = teachHome(tour.room);
+      from = { x: h.x + 160, z: 4 * S - 170 };
+      // tilt so the tops of their heads sit just below the top of the screen, clear of the card
+      const d = Math.hypot(h.x - from.x, h.z - from.z) - 120;
+      const half = (innerWidth < innerHeight ? 104 : 70) * Math.PI / 360;
+      // on a wide screen her card sits on the right and the two ghosts float on the left
+      wideCard = innerWidth >= 900 && innerWidth > innerHeight * 1.15;
+      from.pitch = Math.max(-0.6, Math.atan((640 - EYE) / d) - Math.atan((wideCard ? 0.7 : 0.86) * Math.tan(half)));
+      if (wideCard) from.yawOff = 0.3;
+    }
+    placeBoth();
     lookAt(pt.x, pt.y, pt.z, () => {
-      placeAnnaBeside(pt);
+      placeBoth();
       setTimeout(() => openCard(room, poi, tour.idx, room.pois.length), REDUCED ? 0 : 450);
-    });
+    }, from);
   }
 
   function nextPoi() {
@@ -360,9 +425,15 @@
   const cardStep = document.getElementById('card-step');
   const btnNext = document.getElementById('card-next');
   const btnHear = document.getElementById('card-hear');
+  const cardGhost = card.querySelector('.card-ghost');
   let readTimer = null;
 
   function openCard(room, poi, idx, total) {
+    speaker = poi.speaker === 'teacher' ? 'teacher' : 'anna';
+    cardGhost.innerHTML = speaker === 'teacher' ? ART.teacher() : ART.ghost(false);
+    cardGhost.classList.toggle('is-teacher', speaker === 'teacher');
+    card.classList.toggle('side', speaker === 'teacher' && wideCard);
+    mouths[speaker][1] = cardGhost.querySelector('.mo');
     cardTitle.textContent = poi.title;
     cardAr.textContent = poi.ar || '';
     cardBody.innerHTML = poi.html;
@@ -423,7 +494,7 @@
   }
   function stopVoice() { voiceEl.pause(); }
   const btnVoice = document.getElementById('btn-voice');
-  const setVoiceLabel = () => { btnVoice.textContent = voiceOn ? 'Anna’s voice: on' : 'Anna’s voice: off'; btnVoice.setAttribute('aria-pressed', String(voiceOn)); };
+  const setVoiceLabel = () => { btnVoice.textContent = voiceOn ? 'Voices: on' : 'Voices: off'; btnVoice.setAttribute('aria-pressed', String(voiceOn)); };
   setVoiceLabel();
   btnVoice.addEventListener('click', () => { voiceOn = !voiceOn; setVoiceLabel(); if (!voiceOn) stopVoice(); });
   // the next room's first recording loads while you read
@@ -604,6 +675,7 @@
     tour = null; tween = null; keys.clear();
     Object.assign(cam, { x: x0Of(0) + 750, z: standZ(), yaw: 0, pitch: 0.05 });
     currentRoom = -1; updateRoom(); idleAnna();
+    Object.assign(teachPos, teachHome());
     annaSays('Back to the start! Let’s begin again.');
   }
   document.getElementById('btn-restart').addEventListener('click', () => { roomsDlg.close(); resetTour(); });
@@ -691,6 +763,7 @@
   updateRoom();
   idleAnna();
   Object.assign(annaPos, annaGoal);
+  Object.assign(teachPos, teachGoal);
   render(0);
   requestAnimationFrame(frame);
 

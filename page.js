@@ -28,7 +28,7 @@
         <div>
           ${room.pois.map((poi) => {
             const v = poi.voice && VOICE[poi.voice];
-            const who = poi.voice === '8-1' ? 'Our teacher' : 'Anna';
+            const who = poi.speaker === 'teacher' ? 'Mrs. Safadi' : 'Anna';
             return `<article class="card">
               <header><p class="who">${who} says</p><h3>${poi.title}</h3><p class="tar" lang="ar" dir="rtl">${poi.ar || ''}</p></header>
               <div class="flat">${poi.html.replace(/<p class="muted">Walk with[\s\S]*?<\/p>/, '')}</div>

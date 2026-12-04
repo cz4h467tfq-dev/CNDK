@@ -11,9 +11,10 @@ window.ART = (() => {
     <path d="M110 58 C164 58 190 100 190 150 L190 250 Q176 234 161 250 Q146 266 131 250 Q116 234 101 250 Q86 266 71 250 Q56 234 41 250 Q34 258 30 250 L30 150 C30 100 56 58 110 58 Z" fill="url(#gb)" opacity=".95"/>
     ${pointing ? '<path d="M184 152 Q206 146 224 132" stroke="#F1F5F8" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="226" cy="130" r="11" fill="#FFFFFF"/>' : ''}
     <path d="M36 160 Q20 178 26 196" stroke="#E9EFF3" stroke-width="18" stroke-linecap="round" fill="none"/>
-    <ellipse cx="86" cy="136" rx="11" ry="15" fill="#1B2430"/><ellipse cx="132" cy="136" rx="11" ry="15" fill="#1B2430"/>
-    <circle cx="90" cy="131" r="4" fill="#fff"/><circle cx="136" cy="131" r="4" fill="#fff"/>
+    <g class="eyes"><ellipse cx="86" cy="136" rx="11" ry="15" fill="#1B2430"/><ellipse cx="132" cy="136" rx="11" ry="15" fill="#1B2430"/>
+    <circle cx="90" cy="131" r="4" fill="#fff"/><circle cx="136" cy="131" r="4" fill="#fff"/></g>
     <ellipse cx="72" cy="160" rx="11" ry="6" fill="#F4A9A0" opacity=".7"/><ellipse cx="148" cy="160" rx="11" ry="6" fill="#F4A9A0" opacity=".7"/>
+    <ellipse class="mo" cx="110" cy="171" rx="9" ry="8" fill="#7A2E2E"/>
     <path d="M100 166 Q110 176 120 166" stroke="#1B2430" stroke-width="4" fill="none" stroke-linecap="round"/>
     <path d="M74 122 L68 114 M80 120 L76 110 M140 120 L144 110 M146 122 L152 114" stroke="#1B2430" stroke-width="3" stroke-linecap="round"/>
     <g transform="translate(150 78)">
@@ -145,20 +146,23 @@ window.ART = (() => {
     <path d="M86 270 L96 250 L106 270 Z M260 276 L272 252 L284 276 Z M368 282 L378 262 L388 282 Z" fill="#2F5D3A"/>
     <circle cx="52" cy="280" r="12" fill="#3F7446"/><circle cx="230" cy="284" r="10" fill="#3F7446"/>`);
   /* the teacher, drawn as a ghost in Anna's style: glasses, a bun, a green scarf and her red book */
-  S.teacher = svg(300, 400, `
+  const teacher = () => svg(300, 400, `
     <defs>
       <radialGradient id="gt" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F1F5F8"/><stop offset="1" stop-color="#D7E2EA"/></radialGradient>
     </defs>
     <circle cx="150" cy="44" r="26" fill="#3B2418"/>
     <path d="M150 64 C210 64 238 112 238 168 L238 352 Q222 334 205 352 Q188 370 171 352 Q154 334 137 352 Q120 370 103 352 Q86 334 69 352 Q60 362 62 352 L62 168 C62 112 90 64 150 64 Z" fill="url(#gt)" opacity=".96"/>
     <path d="M78 140 Q84 76 150 72 Q216 76 222 140 Q200 100 150 98 Q100 100 78 140 Z" fill="#3B2418"/>
-    <path d="M232 178 Q258 160 266 130" stroke="#F1F5F8" stroke-width="22" stroke-linecap="round" fill="none"/>
-    <circle cx="268" cy="124" r="13" fill="#FFFFFF"/>
-    <path d="M262 112 L260 100 M270 110 L272 98" stroke="#E9EFF3" stroke-width="6" stroke-linecap="round"/>
+    <g class="wave">
+      <path d="M232 178 Q258 160 266 130" stroke="#F1F5F8" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <circle cx="268" cy="124" r="13" fill="#FFFFFF"/>
+      <path d="M262 112 L260 100 M270 110 L272 98" stroke="#E9EFF3" stroke-width="6" stroke-linecap="round"/>
+    </g>
     <g fill="none" stroke="#1B2430" stroke-width="4"><circle cx="124" cy="160" r="20"/><circle cx="176" cy="160" r="20"/><path d="M144 158 Q150 152 156 158"/></g>
-    <ellipse cx="124" cy="160" rx="10" ry="13" fill="#1B2430"/><ellipse cx="176" cy="160" rx="10" ry="13" fill="#1B2430"/>
-    <circle cx="128" cy="155" r="3.5" fill="#fff"/><circle cx="180" cy="155" r="3.5" fill="#fff"/>
+    <g class="eyes"><ellipse cx="124" cy="160" rx="10" ry="13" fill="#1B2430"/><ellipse cx="176" cy="160" rx="10" ry="13" fill="#1B2430"/>
+    <circle cx="128" cy="155" r="3.5" fill="#fff"/><circle cx="180" cy="155" r="3.5" fill="#fff"/></g>
     <ellipse cx="102" cy="190" rx="11" ry="6" fill="#F4A9A0" opacity=".7"/><ellipse cx="198" cy="190" rx="11" ry="6" fill="#F4A9A0" opacity=".7"/>
+    <ellipse class="mo" cx="150" cy="199" rx="10" ry="8" fill="#7A2E2E"/>
     <path d="M138 194 Q150 206 162 194" stroke="#1B2430" stroke-width="4" fill="none" stroke-linecap="round"/>
     <path d="M86 226 Q150 254 214 226 L210 246 Q150 272 90 246 Z" fill="#1E5A42"/>
     <path d="M178 244 L196 300 L176 296 L168 250 Z" fill="#1E5A42"/>
@@ -248,5 +252,6 @@ window.ART = (() => {
   W.photoFrames = `<div class="art-photos"><div><span>School building</span><b>[photo]</b></div><div><span>A classroom</span><b>[photo]</b></div><div><span>The courtyard</span><b>[photo]</b></div></div>`;
   W.noticeboard = `<div class="art-board"><span style="background:#F6E9B8;transform:rotate(-3deg)">Week 1</span><span style="background:#DDF1E6;transform:rotate(2deg)">TwinSpace</span><span style="background:#E1ECFB;transform:rotate(-1deg)">eSafety</span><span style="background:#FBE4EF;transform:rotate(3deg)">Code of Ethics</span></div>`;
 
-  return { ghost, S, W };
+  S.teacher = teacher();
+  return { ghost, teacher, S, W };
 })();

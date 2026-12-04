@@ -18,10 +18,9 @@ window.BAYT_ROOMS = (() => {
         { u: 170, v: 180, w: 200, h: 300, art: ART.S.plant },
         { u: 1330, v: 180, w: 200, h: 300, art: ART.S.plant },
         { u: 420, v: 470, w: 520, h: 360, art: ART.S.teacherDesk },
-        { u: 440, v: 340, w: 300, h: 400, y: -330, art: ART.S.teacher },
       ],
       pois: [
-        { look: ['P', 5], title: 'A word from our teacher', ar: 'كلمة معلّمتنا', voice: '8-1', html: `
+        { look: ['T'], speaker: 'teacher', title: 'A word from our teacher', ar: 'كلمة معلّمتنا', voice: '8-1', html: `
           <div class="letter">
             <p class="greet">Dear partners, hello from Kfarchima, Lebanon!</p>
             <p>My name is Mary Safadi, and I teach English at Collège Notre-Dame des Sœurs Antonines. I have been teaching for 22 years, mostly grades 7 to 12, and this is my first eTwinning project.</p>
