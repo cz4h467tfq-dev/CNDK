@@ -598,10 +598,16 @@
   }
   renderRoomsMenu();
   document.getElementById('btn-rooms').addEventListener('click', () => { if (!cardOpen) roomsDlg.showModal(); });
-  document.getElementById('btn-restart').addEventListener('click', () => {
-    done.length = 0; saveDone(); refreshVeils(); renderRoomsMenu(); roomsDlg.close();
-    tour = null; Object.assign(cam, { x: x0Of(0) + 750, z: standZ(), yaw: 0, pitch: 0.05 });
-  });
+  function resetTour() {
+    done.length = 0; saveDone(); refreshVeils(); renderRoomsMenu();
+    if (cardOpen) closeCard();
+    tour = null; tween = null; keys.clear();
+    Object.assign(cam, { x: x0Of(0) + 750, z: standZ(), yaw: 0, pitch: 0.05 });
+    currentRoom = -1; updateRoom(); idleAnna();
+    annaSays('Back to the start! Let’s begin again.');
+  }
+  document.getElementById('btn-restart').addEventListener('click', () => { roomsDlg.close(); resetTour(); });
+  document.getElementById('btn-reset').addEventListener('click', resetTour);
 
   /* ---------- AR ---------- */
   const arDlg = document.getElementById('ar-dialog');

@@ -20,10 +20,6 @@ window.BAYT_ROOMS = (() => {
         { u: 420, v: 470, w: 520, h: 360, art: ART.S.teacherDesk },
       ],
       pois: [
-        { look: ['N', 750, -380], voice: '1-1', title: 'Ahlan! I’m Anna', ar: 'أنا آنا', html: `
-          <p>I’m the ghost of this old Lebanese house in Kfarchima, and I’ll be your guide.</p>
-          <p>In every room I’ll point at something and tell you about it. Read each card, then the arch to the next room opens.</p>
-          <p class="muted">Walk with W A S D or the arrow keys and drag to look. On a phone, your left thumb walks and your right thumb looks.</p>` },
         { look: ['P', 4], title: 'A word from our teacher', ar: 'كلمة معلّمتنا', voice: '8-1', html: `
           <div class="letter">
             <p class="greet">Dear partners,</p>
@@ -32,6 +28,10 @@ window.BAYT_ROOMS = (() => {
             <p><b>What I hope WELNOVA brings.</b> ${T('[What she hopes students will gain]')}</p>
             <p class="sig">Mary Safadi<small>English Department</small></p>
           </div>` },
+        { look: ['N', 750, -380], voice: '1-1', title: 'Ahlan! I’m Anna', ar: 'أنا آنا', html: `
+          <p>I’m the ghost of this old Lebanese house in Kfarchima, and I’ll be your guide.</p>
+          <p>In every room I’ll point at something and tell you about it. Read each card, then the arch to the next room opens.</p>
+          <p class="muted">Walk with W A S D or the arrow keys and drag to look. On a phone, your left thumb walks and your right thumb looks.</p>` },
         { look: ['W', 750, -360], voice: '1-2', title: 'What is WELNOVA?', ar: 'ويلنوفا', html: `
           <p><b>WELL</b> means well-being, happiness and a healthy school. <b>NOVA</b> means innovation and new beginnings.</p>
           <p>WELNOVA is an eTwinning project between schools in <b>Lebanon, Ukraine, Bulgaria and Turkey</b>. Students from all four countries work in mixed teams to design a happier, more inclusive, innovative and sustainable school.</p>` },
